@@ -1,0 +1,46 @@
+<div class="cart-container">
+  <a routerLink="/catalog" class="back-btn">← Вернуться в каталог</a>
+  <h1>Корзина</h1>
+
+  @if (items().length === 0) {
+    <div class="empty-cart">
+      <p>Корзина пуста</p>
+      <a routerLink="/catalog" class="back-link">Вернуться в каталог</a>
+    </div>
+  }
+
+  @if (items().length > 0) {
+    <div class="cart-items">
+      @for (item of items(); track item.product.id) {
+        <div class="cart-item">
+          <div class="item-info">
+            <h3>{{ item.product.title }}</h3>
+            <span class="category-badge">{{ item.product.category === 'digital' ? 'DIGITAL' : 'SERVICE' }}</span>
+          </div>
+          <div class="item-quantity">
+            <span class="quantity">{{ item.quantity }} шт.</span>
+          </div>
+          <div class="item-price">
+            <span class="price">{{ item.product.price * item.quantity }} руб.</span>
+          </div>
+          <button class="remove-btn" (click)="removeFromCart(item.product.id)">Удалить</button>
+        </div>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Всего товаров:</span>
+        <span class="count">{{ totalCount() }} шт.</span>
+      </div>
+      <div class="summary-row total">
+        <span>Итого:</span>
+        <span class="total-price">{{ totalPrice() }} руб.</span>
+      </div>
+      <div class="summary-actions">
+        <button class="clear-btn" (click)="clearCart()">Очистить корзину</button>
+        <button class="checkout-btn" (click)="checkout()">Оформить заказ</button>
+      </div>
+    </div>
+  }
+</div>

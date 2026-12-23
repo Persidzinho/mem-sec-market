@@ -1,0 +1,66 @@
+<div class="checkout-container">
+  <a routerLink="/cart" class="back-btn">← Вернуться в корзину</a>
+  <h1>Оформление заказа</h1>
+
+  @if (orderSuccess()) {
+    <div class="success-message">
+      <p>Спасибо за покупку! С Вами скоро свяжутся наши менеджеры для организации работы.</p>
+      <div class="success-actions">
+        <a routerLink="/cart" class="success-btn secondary">Вернуться в корзину</a>
+        <a routerLink="/catalog" class="success-btn">Вернуться в каталог</a>
+      </div>
+    </div>
+  }
+
+  @if (!orderSuccess()) {
+    @if (user()) {
+      <div class="user-info">
+        <p class="user-name">{{ user()?.name }}</p>
+        <p class="user-email">{{ user()?.email }}</p>
+      </div>
+    }
+
+    @if (items().length === 0) {
+      <p class="empty">Корзина пуста. <a routerLink="/catalog">Вернуться в каталог</a></p>
+    }
+
+    @if (items().length > 0) {
+      <div class="order-summary">
+        <h2>Ваш заказ</h2>
+        @for (item of items(); track item.product.id) {
+          <div class="order-item">
+            <span>{{ item.product.title }}</span>
+            <span>{{ item.quantity }} шт.</span>
+            <span>{{ item.product.price * item.quantity }} руб.</span>
+          </div>
+        }
+        <div class="order-total">
+          <span>Итого:</span>
+          <span>{{ totalPrice() }} руб.</span>
+        </div>
+        <div class="total-divider"></div>
+      </div>
+
+      <form (submit)="onSubmit(); $event.preventDefault()" class="checkout-form">
+        @if (message()) {
+          <div class="message" [class.error]="messageError()">{{ message() }}</div>
+        }
+        <div class="field">
+          <label>Адрес доставки</label>
+          <input type="text" [formField]="checkoutForm.address" />
+          @if (checkoutForm.address().invalid() && checkoutForm.address().touched()) {
+            <span class="field-error">{{ checkoutForm.address().errors()[0]?.message }}</span>
+          }
+        </div>
+        <div class="field">
+          <label>Телефон</label>
+          <input type="tel" [formField]="checkoutForm.phone" />
+          @if (checkoutForm.phone().invalid() && checkoutForm.phone().touched()) {
+            <span class="field-error">{{ checkoutForm.phone().errors()[0]?.message }}</span>
+          }
+        </div>
+        <button type="submit" class="submit-btn">Оформить заказ</button>
+      </form>
+    }
+  }
+</div>

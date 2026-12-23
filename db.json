@@ -1,0 +1,294 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "Антивирус Kaspersky (1 год)",
+      "price": 1500,
+      "category": "digital",
+      "description": "Надежная защита вашего ПК от вирусов и угроз."
+    },
+    {
+      "id": "2",
+      "title": "Курс Основы кибербезопасности",
+      "price": 3000,
+      "category": "digital",
+      "description": "Видеокурс для начинающих специалистов по ИБ."
+    },
+    {
+      "id": "3",
+      "title": "Аудит безопасности сети",
+      "price": 15000,
+      "category": "service",
+      "description": "Профессиональная проверка вашей сети на уязвимости."
+    },
+    {
+      "id": "4",
+      "title": "Настройка VPN-сервера",
+      "price": 5000,
+      "category": "service",
+      "description": "Установка и настройка защищенного VPN-туннеля."
+    },
+    {
+      "id": "5",
+      "title": "Лицензия Windows 11 Pro",
+      "price": 4500,
+      "category": "digital",
+      "description": "Официальный ключ активации Windows 11 Pro."
+    },
+    {
+      "id": "6",
+      "title": "Пентест веб-приложения",
+      "price": 25000,
+      "category": "service",
+      "description": "Имитация хакерской атаки для поиска дыр в защите."
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "email": "admin",
+      "password": "admin",
+      "role": "admin",
+      "name": "Администратор"
+    },
+    {
+      "id": "2",
+      "email": "admin@memsec.ru",
+      "password": "12345",
+      "role": "admin",
+      "name": "Администратор"
+    },
+    {
+      "id": "3",
+      "email": "user@memsec.ru",
+      "password": "12345",
+      "role": "user",
+      "name": "Иван Иванов"
+    },
+    {
+      "name": "Никита Чванов",
+      "email": "nik.chvanov.05bk.ru@gmail.com",
+      "password": "qwerty",
+      "role": "user",
+      "id": "FWjhFvbUhEc"
+    },
+    {
+      "name": "abeme",
+      "email": "abeme@gmail.ru",
+      "password": "123456",
+      "role": "user",
+      "id": "wyIAEaCsD6Q"
+    }
+  ],
+  "orders": [
+    {
+      "userId": "FWjhFvbUhEc",
+      "userName": "Никита Чванов",
+      "userEmail": "nik.chvanov.05bk.ru@gmail.com",
+      "items": [
+        {
+          "product": {
+            "id": "2",
+            "title": "Курс Основы кибербезопасности",
+            "price": 3000,
+            "category": "digital",
+            "description": "Видеокурс для начинающих специалистов по ИБ."
+          },
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 3000,
+      "address": "улица пушкина",
+      "phone": "23324212441423",
+      "date": "2026-12-08T08:33:35.380Z",
+      "status": "new",
+      "id": "98DZjFRg3uA"
+    },
+    {
+      "userId": "FWjhFvbUhEc",
+      "userName": "Никита Чванов",
+      "userEmail": "nik.chvanov.05bk.ru@gmail.com",
+      "items": [
+        {
+          "product": {
+            "id": "2",
+            "title": "Курс Основы кибербезопасности",
+            "price": 3000,
+            "category": "digital",
+            "description": "Видеокурс для начинающих специалистов по ИБ."
+          },
+          "quantity": 2
+        },
+        {
+          "product": {
+            "id": "3",
+            "title": "Аудит безопасности сети",
+            "price": 15000,
+            "category": "service",
+            "description": "Профессиональная проверка вашей сети на уязвимости."
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "1",
+            "title": "Антивирус Kaspersky (1 год)",
+            "price": 1500,
+            "category": "digital",
+            "description": "Надежная защита вашего ПК от вирусов и угроз."
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "5",
+            "title": "Лицензия Windows 11 Pro",
+            "price": 4500,
+            "category": "digital",
+            "description": "Официальный ключ активации Windows 11 Pro."
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "6",
+            "title": "Пентест веб-приложения",
+            "price": 25000,
+            "category": "service",
+            "description": "Имитация хакерской атаки для поиска дыр в защите."
+          },
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 52000,
+      "address": "улица пушкина",
+      "phone": "23324212441423",
+      "date": "2026-12-08T08:40:48.105Z",
+      "status": "new",
+      "id": "hG68y-45rAc"
+    },
+    {
+      "userId": "FWjhFvbUhEc",
+      "userName": "Никита Чванов",
+      "userEmail": "nik.chvanov.05bk.ru@gmail.com",
+      "items": [
+        {
+          "product": {
+            "id": "1",
+            "title": "Антивирус Kaspersky (1 год)",
+            "price": 1500,
+            "category": "digital",
+            "description": "Надежная защита вашего ПК от вирусов и угроз."
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "2",
+            "title": "Курс Основы кибербезопасности",
+            "price": 3000,
+            "category": "digital",
+            "description": "Видеокурс для начинающих специалистов по ИБ."
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "4",
+            "title": "Настройка VPN-сервера",
+            "price": 5000,
+            "category": "service",
+            "description": "Установка и настройка защищенного VPN-туннеля."
+          },
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 9500,
+      "address": "улица пушкина",
+      "phone": "23324212441423",
+      "date": "2026-12-08T08:49:36.413Z",
+      "status": "new",
+      "id": "OYq7VCNDFUA"
+    },
+    {
+      "userId": "wyIAEaCsD6Q",
+      "userName": "abeme",
+      "userEmail": "abeme@gmail.ru",
+      "items": [
+        {
+          "product": {
+            "id": "2",
+            "title": "Курс Основы кибербезопасности",
+            "price": 3000,
+            "category": "digital",
+            "description": "Видеокурс для начинающих специалистов по ИБ."
+          },
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 3000,
+      "address": "abbaa",
+      "phone": "2233243455",
+      "date": "2026-12-13T20:21:02.776Z",
+      "status": "new",
+      "id": "CQ7m4m9JaJg"
+    },
+    {
+      "userId": "wyIAEaCsD6Q",
+      "userName": "abeme",
+      "userEmail": "abeme@gmail.ru",
+      "items": [
+        {
+          "product": {
+            "id": "3",
+            "title": "Аудит безопасности сети",
+            "price": 15000,
+            "category": "service",
+            "description": "Профессиональная проверка вашей сети на уязвимости."
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "6",
+            "title": "Пентест веб-приложения",
+            "price": 25000,
+            "category": "service",
+            "description": "Имитация хакерской атаки для поиска дыр в защите."
+          },
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 40000,
+      "address": "322344553335",
+      "phone": "76532345235",
+      "date": "2026-12-13T20:24:37.510Z",
+      "status": "new",
+      "id": "I7JY99SjzxM"
+    },
+    {
+      "userId": "wyIAEaCsD6Q",
+      "userName": "abeme",
+      "userEmail": "abeme@gmail.ru",
+      "items": [
+        {
+          "product": {
+            "id": "4",
+            "title": "Настройка VPN-сервера",
+            "price": 5000,
+            "category": "service",
+            "description": "Установка и настройка защищенного VPN-туннеля."
+          },
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 5000,
+      "address": "312442343",
+      "phone": "4234114",
+      "date": "2026-12-13T20:28:53.844Z",
+      "status": "new",
+      "id": "zNLJEzXgT2o"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

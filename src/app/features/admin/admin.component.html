@@ -1,0 +1,95 @@
+<div class="admin-container">
+  <a routerLink="/catalog" class="back-btn">← Назад в каталог</a>
+  <h1>Панель администратора</h1>
+
+  @if (isLoading()) { <p>Загрузка...</p> }
+
+  @if (!isLoading()) {
+    <div class="dashboard">
+      <div class="stat-card"><h3>Выручка</h3><p class="stat-value">{{ totalRevenue() }} руб.</p></div>
+      <div class="stat-card"><h3>Заказы</h3><p class="stat-value">{{ totalOrders() }}</p></div>
+      <div class="stat-card"><h3>Пользователи</h3><p class="stat-value">{{ totalUsers() }}</p></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>Товары</h2>
+        <button class="add-btn" (click)="openAddProduct()">+ Добавить товар</button>
+      </div>
+
+      @if (showProductForm()) {
+        <div class="product-form">
+          <h3>{{ editingProduct() ? 'Редактировать товар' : 'Новый товар' }}</h3>
+          <div class="field">
+            <label>Название</label>
+            <input type="text" [formField]="productForm.title" />
+          </div>
+          <div class="field">
+            <label>Цена</label>
+            <input type="number" [formField]="productForm.price" />
+          </div>
+          <div class="field">
+            <label>Категория</label>
+            <select [formField]="productForm.category">
+              <option value="digital">Цифровой товар</option>
+              <option value="service">Услуга</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Описание</label>
+            <textarea [formField]="productForm.description" rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="save-btn" (click)="saveProduct()">Сохранить</button>
+            <button class="cancel-btn" (click)="showProductForm.set(false)">Отмена</button>
+          </div>
+        </div>
+      }
+
+      <div class="products-list">
+        @for (product of products(); track product.id) {
+          <div class="product-row">
+            <div class="product-info">
+              <strong>{{ product.title }}</strong>
+              <span class="product-category">{{ product.category === 'digital' ? 'Цифровой' : 'Услуга' }}</span>
+            </div>
+            <div class="product-price">{{ product.price }} руб.</div>
+            <div class="product-actions">
+              <button class="edit-btn" (click)="openEditProduct(product)">Редактировать</button>
+              <button class="delete-btn" (click)="deleteProduct(product.id)">Удалить</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>Заказы</h2>
+        <button class="export-btn" (click)="exportOrders()">Экспорт в JSON</button>
+      </div>
+
+      @if (orders().length === 0) { <p class="empty">Заказов пока нет</p> }
+
+      @for (order of orders(); track order.id) {
+        <div class="order-row">
+          <div class="order-info">
+            <strong>Заказ #{{ order.id }}</strong>
+            <span class="order-user">{{ order.userName }} ({{ order.userEmail }})</span>
+            <span class="order-date">{{ order.date | date:'dd.MM.yyyy HH:mm' }}</span>
+          </div>
+          <div class="order-total">{{ order.totalPrice }} руб.</div>
+          <div class="order-status">
+            <select [value]="order.status" (change)="onStatusChange(order.id, $event)">
+              <option value="new">Новый</option>
+              <option value="in_progress">В обработке</option>
+              <option value="completed">Выполнен</option>
+            </select>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button class="logout-btn" (click)="logout()">Выйти</button>
+  }
+</div>

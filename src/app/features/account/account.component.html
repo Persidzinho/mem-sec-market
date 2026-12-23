@@ -1,0 +1,72 @@
+<div class="account-container">
+  <a routerLink="/catalog" class="back-btn">← Назад в каталог</a>
+  <h1>Личный кабинет</h1>
+
+  @if (isLoggedIn()) {
+    <div class="profile">
+      <p class="welcome">Добро пожаловать, {{ user()?.name }}!</p>
+      <p class="email">{{ user()?.email }}</p>
+      <p class="role">Роль: {{ user()?.role === 'admin' ? 'Администратор' : 'Пользователь' }}</p>
+
+      @if (isAdmin()) {
+        <a routerLink="/admin" class="admin-link">Панель администратора</a>
+      }
+
+      <div class="profile-actions">
+        <button class="logout-btn" (click)="logout()">Выйти</button>
+      </div>
+    </div>
+
+    @if (!isAdmin()) {
+      @defer (on viewport) {
+        <app-orders></app-orders>
+      } @placeholder {
+        <p class="empty">Загрузка истории...</p>
+      }
+    }
+  }
+
+  @if (!isLoggedIn()) {
+    <div class="auth-form">
+      <div class="tabs">
+        <button class="tab" [class.active]="mode() === 'login'" (click)="mode.set('login'); message.set('')">Вход</button>
+        <button class="tab" [class.active]="mode() === 'register'" (click)="mode.set('register'); message.set('')">Регистрация</button>
+      </div>
+
+      @if (message()) {
+        <div class="message" [class.error]="messageError()">{{ message() }}</div>
+      }
+
+      <form (submit)="onSubmit(); $event.preventDefault()">
+        @if (mode() === 'register') {
+          <div class="field">
+            <label>Имя</label>
+            <input type="text" [formField]="authForm.name" />
+          </div>
+        }
+        <div class="field">
+          <label>Email или логин</label>
+          <input type="text" [formField]="authForm.email" />
+          @if (authForm.email().invalid() && authForm.email().touched()) {
+            <span class="field-error">{{ authForm.email().errors()[0]?.message }}</span>
+          }
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" [formField]="authForm.password" />
+          @if (authForm.password().invalid() && authForm.password().touched()) {
+            <span class="field-error">{{ authForm.password().errors()[0]?.message }}</span>
+          }
+        </div>
+        <button type="submit" class="submit-btn">
+          {{ mode() === 'login' ? 'Войти' : 'Зарегистрироваться' }}
+        </button>
+      </form>
+
+      <p class="switch-link">
+        {{ mode() === 'login' ? 'Нет аккаунта?' : 'Уже есть аккаунт?' }}
+        <a (click)="toggleMode()">{{ mode() === 'login' ? 'Зарегистрироваться' : 'Войти' }}</a>
+      </p>
+    </div>
+  }
+</div>

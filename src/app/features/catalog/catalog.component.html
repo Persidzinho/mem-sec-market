@@ -1,0 +1,55 @@
+<div class="catalog-container">
+  <h1>MemSecMarket</h1>
+
+  <div class="toolbar">
+    <a routerLink="/account" class="nav-btn">
+      @if (currentUser()) {
+        {{ currentUser()?.name }}
+      } @else {
+        Личный кабинет
+      }
+    </a>
+
+    <input type="text" class="search-input" placeholder="Поиск по названию..." [formField]="searchForm.query" />
+
+    <a routerLink="/cart" class="nav-btn cart-btn">
+      Корзина
+      @if (cartCount() > 0) {
+        <span class="cart-badge">{{ cartCount() }}</span>
+      }
+    </a>
+  </div>
+
+  @if (addedMessage()) {
+    <div class="notification">{{ addedMessage() }}</div>
+  }
+
+  @if (isLoading()) {
+    <p class="empty">Загрузка...</p>
+  }
+
+  @if (error()) {
+    <p class="empty">Ошибка загрузки товаров</p>
+  }
+
+  @if (!isLoading() && !error()) {
+    @let list = filteredProducts();
+    @if (list.length > 0) {
+      <div class="products-grid">
+        @for (product of list; track product.id) {
+          <div class="product-card">
+            <span class="category-badge">{{ product.category === 'digital' ? 'DIGITAL' : 'SERVICE' }}</span>
+            <h3>{{ product.title }}</h3>
+            <p class="description">{{ product.description }}</p>
+            <div class="price-block">
+              <span class="price">{{ product.price }} руб.</span>
+              <button class="buy-btn" (click)="addToCart(product)">В корзину</button>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="empty">Товары не найдены.</p>
+    }
+  }
+</div>
