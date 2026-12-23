@@ -1,1 +1,25 @@
-ng serve --proxy-config proxy.conf.json --open
+# mem-sec-market
+
+Курсовая работа (Angular 22). Магазин товаров по кибербезопасности.
+
+Ссылка на сайт: https://mem-sec-market-1.onrender.com
+
+Как запустить?:
+
+1. Установить зависимости:
+   npm install
+
+2. Запустить API (json-server):
+   npm run api
+
+3. Запустить сайт:
+   npm start
+
+Сайт откроется на http://localhost:4200
+
+api и start должны работать одновременно.
+
+Тестовые логины:
+
+Админ: admin / admin
+Пользователь: user@memsec.ru / 12345
