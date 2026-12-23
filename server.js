@@ -1,4 +1,3 @@
-[System.IO.File]::WriteAllText("$PWD\server.js", @'
 const express = require('express');
 const jsonServer = require('json-server');
 const path = require('path');
@@ -27,4 +26,3 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-'@, (New-Object System.Text.UTF8Encoding($false)))
