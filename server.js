@@ -7,17 +7,15 @@ const api = jsonServer.create();
 const router = jsonServer.router('db.json');
 const middlewares = jsonServer.defaults();
 
-// API на /api
+// API на /api — router монтируем БЕЗ внутреннего префикса
 api.use(middlewares);
-api.use('/api', router);
+api.use(router);
 
-// Статика Angular
+// Сначала API, потом статика, потом SPA
+app.use('/api', api);
 app.use(express.static(path.join(__dirname, 'dist/mem-sec-market/browser')));
 
-// Все запросы к /api проксируем на json-server
-app.use('/api', api);
-
-// Всё остальное — отдаём index.html (SPA)
+// Всё остальное — index.html (SPA)
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'dist/mem-sec-market/browser/index.html'));
 });
